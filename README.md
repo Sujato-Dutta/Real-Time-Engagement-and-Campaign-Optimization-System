@@ -1,6 +1,5 @@
 # Real-Time Engagement & Campaign Optimization System
 
-[![CI Pipeline](https://github.com/your-org/realtime-engagement-optimization/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/realtime-engagement-optimization/actions/workflows/ci.yml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110.0-009688.svg?logo=fastapi)](https://fastapi.tiangolo.com)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.4+-F7931E.svg?logo=scikitlearn)](https://scikit-learn.org)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Primary-118833.svg)](https://xgboost.readthedocs.io)
