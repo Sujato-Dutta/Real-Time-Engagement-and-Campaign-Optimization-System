@@ -1,0 +1,11 @@
+default_budget: 250.0
+min_spend_per_campaign: 5.0
+max_spend_per_campaign: 100.0
+default_conversion_value: 45.0
+impression_cost_default: 0.05
+bid_cost_ratio: 0.75
+candidate_limit: 1000
+strategies:
+  - "random"
+  - "ctr_only"
+  - "calibrated_expected_value"

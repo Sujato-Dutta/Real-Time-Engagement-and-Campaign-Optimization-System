@@ -1,0 +1,73 @@
+{
+  "features": {
+    "product_price": {
+      "psi": 0.002556259495925234,
+      "ks_statistic": 0.0148629148629148,
+      "ks_pvalue": 0.3256414787458719,
+      "status": "STABLE",
+      "ref_mean": 67.43493593073593,
+      "cur_mean": 68.41218787878788
+    },
+    "session_depth": {
+      "psi": 0.0006616930229716129,
+      "ks_statistic": 0.006262626262626303,
+      "ks_pvalue": 0.9969412605977541,
+      "status": "STABLE",
+      "ref_mean": 4.004761904761905,
+      "cur_mean": 3.9975757575757576
+    },
+    "time_on_site_sec": {
+      "psi": 0.0015011363659396119,
+      "ks_statistic": 0.010952380952380936,
+      "ks_pvalue": 0.7081879897595564,
+      "status": "STABLE",
+      "ref_mean": 100.45255844155845,
+      "cur_mean": 100.46046464646464
+    },
+    "ad_position": {
+      "psi": 0.002289589479546823,
+      "ks_statistic": 0.015266955266955262,
+      "ks_pvalue": 0.2951298063590252,
+      "status": "STABLE",
+      "ref_mean": 2.9287878787878787,
+      "cur_mean": 2.949292929292929
+    },
+    "bid_cpc": {
+      "psi": 0.0018537565810469116,
+      "ks_statistic": 0.009870129870129807,
+      "ks_pvalue": 0.8182130571181792,
+      "status": "STABLE",
+      "ref_mean": 0.9308034632034633,
+      "cur_mean": 0.929541414141414
+    },
+    "landing_page_load_ms": {
+      "psi": 0.0015280482719895877,
+      "ks_statistic": 0.008653901526734842,
+      "ks_pvalue": 0.9250653647257862,
+      "status": "STABLE",
+      "ref_mean": 949.2731167043992,
+      "cur_mean": 945.9100685073697
+    },
+    "predicted_ctr": {
+      "psi": 0.006355845229336557,
+      "ks_statistic": 0.02057720720767975,
+      "ks_pvalue": 0.06250734627246857,
+      "status": "STABLE",
+      "ref_mean": 0.13378319144248962,
+      "cur_mean": 0.13084197044372559
+    },
+    "predicted_cvr": {
+      "psi": 0.18341816481056367,
+      "ks_statistic": 0.14656564593315125,
+      "ks_pvalue": 0.0,
+      "status": "CRITICAL_DRIFT",
+      "ref_mean": 0.12692055106163025,
+      "cur_mean": 0.14782488346099854
+    }
+  },
+  "drifted_count": 1,
+  "drifted_features": [
+    "predicted_cvr"
+  ],
+  "overall_status": "DRIFT_DETECTED"
+}

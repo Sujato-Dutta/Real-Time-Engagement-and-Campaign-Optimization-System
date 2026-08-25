@@ -1,0 +1,130 @@
+{
+  "model_name": "cvr",
+  "version": "challenger",
+  "threshold": 0.17647060751914978,
+  "calibration_method": "isotonic",
+  "target": "converted",
+  "best_base_model": "xgboost",
+  "optimal_threshold": 0.17647060751914978,
+  "val_f1": 0.3791469194312796,
+  "val_metrics": {
+    "roc_auc": 0.6787320752164503,
+    "pr_auc": 0.33050343214745437,
+    "brier_score": 0.13072898983955383,
+    "log_loss": 0.4217262268066406,
+    "ece": 1.062871887867918e-08
+  },
+  "all_model_performances": {
+    "logistic_regression": {
+      "roc_auc": 0.6441254058441559,
+      "pr_auc": 0.2813227590830979,
+      "log_loss": 0.6793958663294235
+    },
+    "random_forest": {
+      "roc_auc": 0.6658718885281386,
+      "pr_auc": 0.30653364716886244,
+      "log_loss": 0.4486636751965481
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.6097132034632033,
+      "pr_auc": 0.22784846839167655,
+      "log_loss": 0.4857257079354258
+    },
+    "xgboost": {
+      "roc_auc": 0.6542545995670996,
+      "pr_auc": 0.32557514021911677,
+      "log_loss": 0.44144782423973083,
+      "best_params": {
+        "n_estimators": 140,
+        "max_depth": 5,
+        "learning_rate": 0.015386734847103673,
+        "subsample": 0.8894032830358376,
+        "colsample_bytree": 0.7188338117410746,
+        "min_child_weight": 8,
+        "scale_pos_weight": 1.0021852492400367,
+        "random_state": 42,
+        "eval_metric": "logloss",
+        "n_jobs": 1
+      }
+    },
+    "lightgbm": {
+      "roc_auc": 0.6647558170995672,
+      "pr_auc": 0.3155247840314156,
+      "log_loss": 0.44136404473431623,
+      "best_params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "num_leaves": 28,
+        "learning_rate": 0.05200980195821093,
+        "subsample": 0.8420044167188185,
+        "colsample_bytree": 0.888436023936193,
+        "min_child_samples": 29,
+        "random_state": 42,
+        "verbose": -1,
+        "n_jobs": 1
+      }
+    }
+  },
+  "calibration_comparison": {
+    "uncalibrated": {
+      "brier_score": 0.1368183195590973,
+      "log_loss": 0.44144782423973083,
+      "ece": 0.044371449260506776
+    },
+    "sigmoid": {
+      "brier_score": 0.13586172461509705,
+      "log_loss": 0.4381383955478668,
+      "ece": 0.02596392002888023
+    },
+    "isotonic": {
+      "brier_score": 0.13072898983955383,
+      "log_loss": 0.4217262268066406,
+      "ece": 1.062871887867918e-08
+    }
+  },
+  "features": [
+    "user_segment",
+    "preferred_category",
+    "product_category",
+    "campaign_objective",
+    "ad_format",
+    "region",
+    "device_type",
+    "os",
+    "browser",
+    "traffic_source",
+    "ad_position",
+    "session_depth",
+    "prior_page_views",
+    "time_on_site_sec",
+    "user_tenure_days",
+    "product_price",
+    "discount_pct",
+    "ad_quality_score",
+    "campaign_quality_score",
+    "bid_cpc",
+    "landing_page_load_ms",
+    "effective_price",
+    "engagement_depth_ratio",
+    "quality_interaction",
+    "is_preferred_category_match",
+    "hour_of_day",
+    "day_of_week",
+    "is_weekend",
+    "user_hist_impressions",
+    "user_hist_clicks",
+    "user_hist_conversions",
+    "user_hist_ctr",
+    "user_hist_cvr",
+    "campaign_hist_impressions",
+    "campaign_hist_clicks",
+    "campaign_hist_conversions",
+    "campaign_hist_ctr",
+    "campaign_hist_cvr",
+    "ad_hist_impressions",
+    "ad_hist_clicks",
+    "ad_hist_ctr",
+    "user_recency_hours",
+    "user_category_affinity"
+  ]
+}

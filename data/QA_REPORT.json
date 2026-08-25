@@ -1,0 +1,14 @@
+{
+  "integrity_checks_passed": true,
+  "rows": 33000,
+  "columns": 32,
+  "unique_users": 2945,
+  "unique_campaigns": 120,
+  "unique_ads": 600,
+  "global_ctr": 0.133515,
+  "global_post_click_cvr": 0.177939,
+  "global_overall_conversion_rate": 0.023758,
+  "missing_browser_pct": 1.706,
+  "missing_region_pct": 1.176,
+  "missing_landing_page_load_pct": 2.494
+}

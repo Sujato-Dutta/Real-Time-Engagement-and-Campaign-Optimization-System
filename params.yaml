@@ -1,0 +1,65 @@
+data:
+  raw_full_path: "data/engagement_33k_full.csv"
+  train_path: "data/train.csv"
+  val_path: "data/validation.csv"
+  test_path: "data/test.csv"
+  processed_dir: "data/processed"
+  seed: 42
+  time_col: "timestamp"
+  split_col: "split"
+  ctr_target: "clicked"
+  cvr_target: "converted"
+  revenue_col: "order_value"
+
+features:
+  user_id_col: "user_id"
+  campaign_id_col: "campaign_id"
+  ad_id_col: "ad_id"
+  categorical_cols:
+    - "user_segment"
+    - "preferred_category"
+    - "product_category"
+    - "campaign_objective"
+    - "ad_format"
+    - "region"
+    - "device_type"
+    - "os"
+    - "browser"
+    - "traffic_source"
+  numerical_cols:
+    - "ad_position"
+    - "session_depth"
+    - "prior_page_views"
+    - "time_on_site_sec"
+    - "user_tenure_days"
+    - "product_price"
+    - "discount_pct"
+    - "ad_quality_score"
+    - "campaign_quality_score"
+    - "bid_cpc"
+    - "landing_page_load_ms"
+
+models:
+  optuna_n_trials: 25
+  cv_folds: 3
+  calibration_methods:
+    - "sigmoid"
+    - "isotonic"
+  primary_model_type: "xgboost"
+  candidate_models:
+    - "logistic_regression"
+    - "random_forest"
+    - "hist_gradient_boosting"
+    - "lightgbm"
+    - "xgboost"
+
+optimization:
+  default_budget: 250.0
+  min_spend_per_campaign: 5.0
+  max_candidate_impressions: 1000
+  default_conversion_value: 45.0
+
+monitoring:
+  drift_psi_threshold: 0.15
+  drift_ks_pvalue_threshold: 0.05
+  latency_p95_threshold_ms: 50.0

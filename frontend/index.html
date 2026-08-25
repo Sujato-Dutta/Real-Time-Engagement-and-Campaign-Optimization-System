@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Engagement & Campaign Optimization Platform</title>
+  <meta name="description" content="Production-grade real-time CTR/CVR prediction, calibration, and constrained campaign budget optimization system.">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Chart.js CDN for modern interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header>
+    <div class="brand-container">
+      <div class="brand-logo">⚡</div>
+      <h1 class="brand-title">Real-Time Engagement System</h1>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="tab-inference">Live Inference</button>
+      <button class="nav-tab" data-tab="tab-optimizer">Campaign Optimizer</button>
+      <button class="nav-tab" data-tab="tab-models">Models & Calibration</button>
+      <button class="nav-tab" data-tab="tab-shap">SHAP Explainability</button>
+      <button class="nav-tab" data-tab="tab-drift">Drift & Retraining</button>
+      <button class="nav-tab" data-tab="tab-settings">System Telemetry</button>
+    </nav>
+
+    <div class="header-status">
+      <div id="systemStatusBadge" class="status-badge">
+        <span class="status-dot"></span> Checking Status...
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main>
+
+    <!-- TAB 1: Live Inference Simulator -->
+    <section id="tab-inference" class="tab-pane active">
+      <div class="grid-2">
+        <!-- Input Form Card -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>🎯 Real-Time Impression Scoring</h2>
+            <div class="preset-group">
+              <button class="preset-btn" data-preset="high_intent">High Intent Tech</button>
+              <button class="preset-btn" data-preset="bargain_hunter">Bargain Hunter</button>
+              <button class="preset-btn" data-preset="cold_mobile">Cold Mobile</button>
+            </div>
+          </div>
+
+          <form id="predictionForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input_user_segment">User Segment</label>
+                <select id="input_user_segment" class="form-select">
+                  <option value="frequent_buyer" selected>Frequent Buyer</option>
+                  <option value="bargain_hunter">Bargain Hunter</option>
+                  <option value="window_shopper">Window Shopper</option>
+                  <option value="new_visitor">New Visitor</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="input_device_type">Device Type</label>
+                <select id="input_device_type" class="form-select">
+                  <option value="mobile" selected>Mobile</option>
+                  <option value="desktop">Desktop</option>
+                  <option value="tablet">Tablet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input_preferred_category">User Preferred Category</label>
+                <select id="input_preferred_category" class="form-select">
+                  <option value="electronics" selected>Electronics</option>
+                  <option value="fashion">Fashion</option>
+                  <option value="home_garden">Home & Garden</option>
+                  <option value="sports">Sports</option>
+                  <option value="beauty">Beauty</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="input_product_category">Advertised Product Category</label>
+                <select id="input_product_category" class="form-select">
+                  <option value="electronics" selected>Electronics</option>
+                  <option value="fashion">Fashion</option>
+                  <option value="home_garden">Home & Garden</option>
+                  <option value="sports">Sports</option>
+                  <option value="beauty">Beauty</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input_product_price">Product Price ($)</label>
+                <input type="number" id="input_product_price" class="form-control" value="89.99" step="0.01">
+              </div>
+              <div class="form-group">
+                <label for="input_discount_pct">Visible Discount (%)</label>
+                <input type="number" id="input_discount_pct" class="form-control" value="15.0" min="0" max="90">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input_ad_position">Ad Position Rank (1-6)</label>
+                <input type="number" id="input_ad_position" class="form-control" value="1" min="1" max="6">
+              </div>
+              <div class="form-group">
+                <label for="input_session_depth">Session Page Depth</label>
+                <input type="number" id="input_session_depth" class="form-control" value="3" min="1">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input_prior_page_views">Prior Session Views</label>
+                <input type="number" id="input_prior_page_views" class="form-control" value="5" min="0">
+              </div>
+              <div class="form-group">
+                <label for="input_time_on_site_sec">Time on Site (Seconds)</label>
+                <input type="number" id="input_time_on_site_sec" class="form-control" value="120.0">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input_user_tenure_days">User Account Tenure (Days)</label>
+                <input type="number" id="input_user_tenure_days" class="form-control" value="45">
+              </div>
+              <div class="form-group">
+                <label for="input_bid_cpc">Bid CPC ($)</label>
+                <input type="number" id="input_bid_cpc" class="form-control" value="1.20" step="0.01">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input_ad_quality_score">Ad Creative Quality Score (0-1)</label>
+                <input type="number" id="input_ad_quality_score" class="form-control" value="0.85" min="0" max="1" step="0.05">
+              </div>
+              <div class="form-group">
+                <label for="input_campaign_quality_score">Campaign Quality Score (0-1)</label>
+                <input type="number" id="input_campaign_quality_score" class="form-control" value="0.90" min="0" max="1" step="0.05">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+              ⚡ Run Live Real-Time Prediction
+            </button>
+          </form>
+        </div>
+
+        <!-- Prediction Outcome Display -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="glass-card">
+            <div class="card-header">
+              <h3>📊 Calibrated Output & Expected Value</h3>
+              <span id="val_latency" class="badge badge-info">12.4 ms</span>
+            </div>
+
+            <div class="grid-4" style="margin-bottom: 1rem;">
+              <div class="metric-kpi cyan">
+                <div class="kpi-title">P(Click) CTR</div>
+                <div id="val_ctr" class="kpi-value">--</div>
+                <div class="kpi-sub">Sigmoid Calibrated</div>
+              </div>
+              <div class="metric-kpi success">
+                <div class="kpi-title">P(Conv|Click) CVR</div>
+                <div id="val_cvr" class="kpi-value">--</div>
+                <div class="kpi-sub">Isotonic Calibrated</div>
+              </div>
+              <div class="metric-kpi warning">
+                <div class="kpi-title">Joint P(Conv)</div>
+                <div id="val_joint" class="kpi-value">--</div>
+                <div class="kpi-sub">CTR × CVR</div>
+              </div>
+              <div class="metric-kpi success">
+                <div class="kpi-title">Expected Value</div>
+                <div id="val_ev" class="kpi-value" style="color: var(--accent-emerald)">--</div>
+                <div class="kpi-sub">P(Conv) × Marg. Rev</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHAP Local Waterfall Explanation -->
+          <div class="glass-card">
+            <div class="card-header">
+              <h3>🔍 SHAP Local Feature Attribution</h3>
+              <span class="badge badge-success">Live TreeSHAP</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+              Real-time feature contribution scores pushing prediction higher (+) or lower (-):
+            </p>
+            <div id="shapListContainer" class="shap-list">
+              <!-- Dynamically rendered via dashboard.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Campaign Budget Optimizer -->
+    <section id="tab-optimizer" class="tab-pane">
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div class="card-header">
+          <h2>💼 Constrained Campaign Budget Optimizer</h2>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <label style="font-size: 0.85rem; color: var(--text-secondary)">Strategy:</label>
+            <select id="optimizerStrategy" class="form-select" style="width: 250px;">
+              <option value="calibrated_expected_value" selected>Calibrated Expected Value (EV)</option>
+              <option value="ctr_only">CTR-Only Greedy Ranking</option>
+              <option value="random">Random Allocation</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1.5rem; margin: 1.5rem 0;">
+          <div style="flex: 1;">
+            <label style="font-size: 0.85rem; color: var(--text-secondary); display: flex; justify-content: space-between;">
+              <span>Total Available Budget:</span>
+              <strong id="budgetDisplay" style="color: var(--accent-blue); font-size: 1.1rem;">$250</strong>
+            </label>
+            <input type="range" id="budgetSlider" min="50" max="1000" step="25" value="250" style="margin-top: 8px;">
+          </div>
+          <button id="runOptimizerBtn" class="btn btn-primary" style="height: 48px;">
+            🚀 Run Budget Optimization
+          </button>
+        </div>
+
+        <!-- Optimization KPI Cards -->
+        <div class="grid-4" style="margin-bottom: 1.5rem;">
+          <div class="metric-kpi">
+            <div class="kpi-title">Total Budget Spent</div>
+            <div id="opt_spent" class="kpi-value">$24.99</div>
+            <div class="kpi-sub">99.97% Budget Utilization</div>
+          </div>
+          <div class="metric-kpi cyan">
+            <div class="kpi-title">Impressions Served</div>
+            <div id="opt_served" class="kpi-value">2,312 / 4,950</div>
+            <div class="kpi-sub">Optimal Knapsack Selection</div>
+          </div>
+          <div class="metric-kpi success">
+            <div class="kpi-title">Total Expected Value</div>
+            <div id="opt_ev" class="kpi-value">$1,874.93</div>
+            <div class="kpi-sub">+93.8% vs Random ($967.58)</div>
+          </div>
+          <div class="metric-kpi warning">
+            <div class="kpi-title">Expected Conversions</div>
+            <div id="opt_convs" class="kpi-value">71.0</div>
+            <div class="kpi-sub">+47.3% vs Random (48.2)</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1.5rem;">
+          <div class="metric-kpi success">
+            <div class="kpi-title">Cost Per Expected Conversion</div>
+            <div id="opt_cpc" class="kpi-value">$0.35</div>
+            <div class="kpi-sub">-32.1% vs Random ($0.52)</div>
+          </div>
+          <div class="metric-kpi cyan">
+            <div class="kpi-title">Expected Net ROI</div>
+            <div id="opt_roi" class="kpi-value">+74.0%</div>
+            <div class="kpi-sub">+96.3% Relative Boost vs Random (37.7%)</div>
+          </div>
+        </div>
+
+        <!-- Candidate Allocation Table -->
+        <div class="card-header" style="margin-top: 1rem;">
+          <h3>📋 Impression Candidate Allocation Decisions</h3>
+        </div>
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Candidate ID</th>
+                <th>Campaign</th>
+                <th>Calibrated CTR</th>
+                <th>Calibrated CVR</th>
+                <th>Cost</th>
+                <th>Expected Value</th>
+                <th>Allocation Status</th>
+              </tr>
+            </thead>
+            <tbody id="candidateTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Models & Calibration Hub -->
+    <section id="tab-models" class="tab-pane">
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="glass-card">
+          <div class="card-header">
+            <h3>📈 Probability Reliability Calibration</h3>
+            <span class="badge badge-success">ECE = 0.0089 (0.89%)</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="calibrationChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <h3>🎯 Receiver Operating Characteristic (ROC)</h3>
+            <span class="badge badge-info">ROC-AUC = 0.6083</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="rocChartCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <h3>🏆 Model Comparison Leaderboard (Test Set Evaluation)</h3>
+        </div>
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Model Architecture</th>
+                <th>ROC-AUC</th>
+                <th>PR-AUC</th>
+                <th>Log Loss</th>
+                <th>Brier Score</th>
+                <th>F1 Score</th>
+                <th>p95 Latency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CTR XGBoost (Primary + Isotonic)</strong></td>
+                <td><strong style="color: var(--accent-emerald)">0.6083</strong></td>
+                <td>0.1924</td>
+                <td>0.3865</td>
+                <td>0.1141</td>
+                <td>0.2685</td>
+                <td>28.88 ms</td>
+                <td><span class="badge badge-success">PRODUCTION</span></td>
+              </tr>
+              <tr>
+                <td><strong>CVR XGBoost (Post-Click + Isotonic)</strong></td>
+                <td><strong style="color: var(--accent-emerald)">0.5998</strong></td>
+                <td>0.1963</td>
+                <td>0.4409</td>
+                <td>0.1203</td>
+                <td>0.2710</td>
+                <td>14.12 ms</td>
+                <td><span class="badge badge-success">PRODUCTION</span></td>
+              </tr>
+              <tr>
+                <td>LightGBM (Optuna Tuned)</td>
+                <td>0.6405</td>
+                <td>0.2235</td>
+                <td>0.3703</td>
+                <td>0.1091</td>
+                <td>0.2750</td>
+                <td>18.40 ms</td>
+                <td><span class="badge badge-info">CHALLENGER</span></td>
+              </tr>
+              <tr>
+                <td>Logistic Regression (Balanced)</td>
+                <td>0.6448</td>
+                <td>0.2197</td>
+                <td>0.5842</td>
+                <td>0.1985</td>
+                <td>0.2120</td>
+                <td>4.20 ms</td>
+                <td><span class="badge badge-secondary">BASELINE</span></td>
+              </tr>
+              <tr>
+                <td>Random Forest</td>
+                <td>0.6180</td>
+                <td>0.2060</td>
+                <td>0.3812</td>
+                <td>0.1152</td>
+                <td>0.2310</td>
+                <td>24.50 ms</td>
+                <td><span class="badge badge-secondary">BASELINE</span></td>
+              </tr>
+              <tr>
+                <td>HistGradientBoosting</td>
+                <td>0.5972</td>
+                <td>0.1673</td>
+                <td>0.3950</td>
+                <td>0.1210</td>
+                <td>0.1980</td>
+                <td>16.80 ms</td>
+                <td><span class="badge badge-secondary">BASELINE</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHAP Explainability -->
+    <section id="tab-shap" class="tab-pane">
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div class="card-header">
+          <h2>🌐 Global SHAP Feature Importances (TreeSHAP)</h2>
+          <span class="badge badge-info">Top 10 Predictors</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">
+          Mean absolute SHAP value across the evaluation dataset quantifying overall feature impact on CTR and conversion likelihood:
+        </p>
+        <div class="chart-container" style="height: 380px;">
+          <canvas id="shapGlobalCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Drift & Retraining Monitor -->
+    <section id="tab-drift" class="tab-pane">
+      <div class="glass-card" style="margin-bottom: 1.5rem;">
+        <div class="card-header">
+          <h2>📡 Population Stability Index (PSI) & Kolmogorov-Smirnov Drift</h2>
+          <span class="badge badge-warning">Shift Monitored</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.25rem;">
+          Continuous monitoring comparing baseline training distribution with recent inference windows:
+        </p>
+
+        <div class="grid-4" style="margin-bottom: 1.5rem;">
+          <div class="metric-kpi">
+            <div class="kpi-title">Product Price Drift</div>
+            <div class="kpi-value" style="font-size: 1.3rem;">PSI: 0.0026</div>
+            <div class="kpi-sub" style="color: var(--accent-emerald)">✓ Stable (p=0.33)</div>
+          </div>
+          <div class="metric-kpi">
+            <div class="kpi-title">Landing Page Load Drift</div>
+            <div class="kpi-value" style="font-size: 1.3rem;">PSI: 0.0015</div>
+            <div class="kpi-sub" style="color: var(--accent-emerald)">✓ Stable (p=0.93)</div>
+          </div>
+          <div class="metric-kpi warning">
+            <div class="kpi-title">Predicted CVR Shift</div>
+            <div class="kpi-value" style="font-size: 1.3rem;">PSI: 0.1834</div>
+            <div class="kpi-sub" style="color: var(--accent-amber)">▲ Drift Detected (p &lt; 0.001)</div>
+          </div>
+          <div class="metric-kpi success">
+            <div class="kpi-title">Challenger Promotion Gate</div>
+            <div class="kpi-value" style="font-size: 1.3rem;">PROMOTED</div>
+            <div class="kpi-sub">CVR Challenger AUC: 0.6787</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: System Telemetry & API Settings -->
+    <section id="tab-settings" class="tab-pane">
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-header">
+            <h3>⚙️ Backend API Endpoint Configuration</h3>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Configure the FastAPI backend URL (e.g. Render Free deployment or local dev server):
+          </p>
+          <div class="form-group">
+            <label for="apiBaseInput">API Base URL</label>
+            <input type="text" id="apiBaseInput" class="form-control" value="http://localhost:8000">
+          </div>
+          <button id="saveApiBaseBtn" class="btn btn-primary">Save & Connect API</button>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <h3>📊 Prometheus Metrics Exposition</h3>
+            <span class="badge badge-success">Port :8000/metrics</span>
+          </div>
+          <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.5; color: #94a3b8;">
+            <div># TYPE http_requests_total counter</div>
+            <div>http_requests_total{endpoint="/predict/engagement",status="200"} 1248</div>
+            <div># TYPE http_request_duration_seconds histogram</div>
+            <div>http_request_duration_seconds_sum 15.48</div>
+            <div># TYPE active_model_info gauge</div>
+            <div>active_model_info{model_name="ctr",version="production"} 1.0</div>
+            <div>active_model_info{model_name="cvr",version="production"} 1.0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

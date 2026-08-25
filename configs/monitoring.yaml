@@ -1,0 +1,23 @@
+drift_detection:
+  psi_threshold_warning: 0.10
+  psi_threshold_critical: 0.20
+  ks_pvalue_threshold: 0.05
+  monitored_features:
+    - "product_price"
+    - "session_depth"
+    - "time_on_site_sec"
+    - "ad_position"
+    - "bid_cpc"
+    - "landing_page_load_ms"
+    - "predicted_ctr"
+    - "predicted_cvr"
+
+latency_sla:
+  p50_ms: 15.0
+  p95_ms: 50.0
+  p99_ms: 100.0
+
+retraining_trigger:
+  drift_feature_count_threshold: 2
+  performance_drop_f1_pct: 0.10
+  evaluation_window_events: 1000

@@ -1,0 +1,10 @@
+render:
+  service_name: "engagement-optimizer-api"
+  env: "python"
+  plan: "free"
+  start_command: "uvicorn src.engagement.api.main:app --host 0.0.0.0 --port $PORT"
+
+cloudflare:
+  project_name: "engagement-optimizer-frontend"
+  build_output_directory: "frontend"
+  api_base_url_env: "VITE_API_BASE_URL"

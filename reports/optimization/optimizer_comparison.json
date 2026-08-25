@@ -1,0 +1,53 @@
+{
+  "random": {
+    "strategy": "random",
+    "budget": 25.0,
+    "total_spent": 24.993300000000673,
+    "budget_utilization_pct": 99.97320000000269,
+    "impressions_served": 2217,
+    "total_candidates": 4950,
+    "expected_clicks": 294.15423583984375,
+    "expected_conversions": 48.23240661621094,
+    "total_expected_value": 967.5809651955511,
+    "cost_per_expected_conversion": 0.5181848004988499,
+    "expected_roi": 37.713613856334504,
+    "realized_clicks": 321,
+    "realized_conversions": 47,
+    "realized_value": 2558.6899999999996,
+    "realized_cost_per_conversion": 0.5317723404255462
+  },
+  "ctr_only": {
+    "strategy": "ctr_only",
+    "budget": 25.0,
+    "total_spent": 24.99380000000097,
+    "budget_utilization_pct": 99.97520000000388,
+    "impressions_served": 2413,
+    "total_candidates": 4950,
+    "expected_clicks": 411.67486572265625,
+    "expected_conversions": 74.73420715332031,
+    "total_expected_value": 1502.5625207869718,
+    "cost_per_expected_conversion": 0.3344358755118009,
+    "expected_roi": 59.11740994914393,
+    "realized_clicks": 400,
+    "realized_conversions": 70,
+    "realized_value": 3957.45,
+    "realized_cost_per_conversion": 0.3570542857142996
+  },
+  "calibrated_expected_value": {
+    "strategy": "calibrated_expected_value",
+    "budget": 25.0,
+    "total_spent": 24.99260000000072,
+    "budget_utilization_pct": 99.97040000000288,
+    "impressions_served": 2312,
+    "total_candidates": 4950,
+    "expected_clicks": 357.5738525390625,
+    "expected_conversions": 71.0261459350586,
+    "total_expected_value": 1874.9327737292426,
+    "cost_per_expected_conversion": 0.3518788703930554,
+    "expected_roi": 74.01951672611847,
+    "realized_clicks": 341,
+    "realized_conversions": 60,
+    "realized_value": 4466.47,
+    "realized_cost_per_conversion": 0.41654333333334537
+  }
+}

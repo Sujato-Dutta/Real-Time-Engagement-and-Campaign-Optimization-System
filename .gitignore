@@ -1,0 +1,96 @@
+# Environment and Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Internal Agent & IDE Configurations
+.agent/
+.agents/
+.gemini/
+.claude/
+
+# Python Bytecode and Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Database & SQLite Caches
+*.db
+*.sqlite
+*.sqlite3
+data/engagement_system.db
+
+# MLflow Tracking & Artifacts
+mlruns/
+mlartifacts/
+mlflow/mlflow.db
+mlflow/.trash/
+
+# Dataset Files & Caches (exclude large raw/processed files, keep metadata)
+data/*.csv
+data/processed/*.parquet
+data/processed/*.joblib
+!data/.gitkeep
+!data/*.md
+!data/*.json
+
+# Model Checkpoints & Serialized Artifacts (optional local overrides)
+models/**/*.joblib
+models/**/*.json
+!models/**/metadata.json
+
+# Operating System & IDE Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log

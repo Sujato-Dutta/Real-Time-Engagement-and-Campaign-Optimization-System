@@ -1,0 +1,46 @@
+{
+  "dataset_name": "Real-Time Engagement Prediction & Campaign Optimization Dataset",
+  "dataset_type": "synthetic, behaviorally structured, event-level advertising/e-commerce engagement data",
+  "seed": 20260823,
+  "total_rows": 33000,
+  "split_strategy": "chronological 70/15/15",
+  "splits": {
+    "train": {
+      "rows": 23100,
+      "clicks": 3102,
+      "ctr": 0.134286,
+      "conversions": 579,
+      "overall_conversion_rate": 0.025065,
+      "post_click_cvr": 0.186654,
+      "start_timestamp": "2026-01-01 00:09:09",
+      "end_timestamp": "2026-03-26 12:11:23"
+    },
+    "validation": {
+      "rows": 4950,
+      "clicks": 640,
+      "ctr": 0.129293,
+      "conversions": 112,
+      "overall_conversion_rate": 0.022626,
+      "post_click_cvr": 0.175,
+      "start_timestamp": "2026-03-26 12:12:06",
+      "end_timestamp": "2026-04-13 02:40:40"
+    },
+    "test": {
+      "rows": 4950,
+      "clicks": 664,
+      "ctr": 0.134141,
+      "conversions": 93,
+      "overall_conversion_rate": 0.018788,
+      "post_click_cvr": 0.14006,
+      "start_timestamp": "2026-04-13 03:07:38",
+      "end_timestamp": "2026-04-30 23:47:41"
+    }
+  },
+  "important_notes": [
+    "converted=1 is only possible when clicked=1.",
+    "order_value is a post-outcome field and MUST NOT be used as a CTR/CVR model input.",
+    "Historical CTR/CVR features are intentionally not precomputed; build them with rolling/expanding windows using only prior events.",
+    "The final ~20 days contain a mild shift toward mobile/social traffic to support drift-monitoring demonstrations.",
+    "Small missingness is intentionally present in browser, region, and landing_page_load_ms."
+  ]
+}
